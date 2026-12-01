@@ -128,6 +128,14 @@ terceiro: a `gautamkrishnar/keepalive-workflow` foi bloqueada pelo GitHub
 (TOS) em abril de 2025 e por isso o keepalive antigo falhou em toda execução
 entre ago e out/2026. Conferir com `gh run list --workflow=keepalive.yml`.
 
+## ⚠️ Dashboard hiberna (Streamlit gratuito)
+Sem visitas, o Streamlit Cloud põe o app para dormir (`/api/v2/app/status`
+devolve `status: 10`; `/~/+/_stcore/health` devolve 503). Acordar exige
+navegador: o POST de resume sem a página aberta volta 403. Desde 01/12/2026 o
+`acordar-dashboard.yml` abre o app com Playwright a cada 4 h e clica em
+"Yes, get this app back up!" se preciso (script em `.github/scripts/`).
+Conferir com `gh run list --workflow=acordar-dashboard.yml`.
+
 ## Workflow para editar e publicar
 ```bash
 # Editar arquivos em "C:/Users/Olavo Meyer/Claude Code files/liqi/cvm-monitor"
