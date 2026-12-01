@@ -30,13 +30,17 @@ def main() -> int:
         nav = p.chromium.launch()
         pag = nav.new_page()
         pag.goto(URL, wait_until="domcontentloaded", timeout=90_000)
-        botao = pag.get_by_role("button", name="get this app back up", exact=False)
+        botao = pag.get_by_text("get this app back up", exact=False)
         try:
-            botao.wait_for(timeout=20_000)
+            botao.first.wait_for(timeout=30_000)
             print("App dormindo: clicando para acordar.")
-            botao.click()
+            botao.first.click()
         except Exception:
-            print("Botão de acordar não apareceu (app já acordado).")
+            texto = pag.inner_text("body")[:300].replace("\n", " ")
+            print("Botão de acordar não apareceu. Página diz:", texto)
+            if "Error running app" in texto:
+                print("O app está em ERRO no Streamlit Cloud, não dormindo. "
+                      "Precisa de Reboot em share.streamlit.io (Manage app).")
         # Fica na página enquanto o app sobe; a sessão aberta conta como visita.
         for _ in range(30):
             if saudavel():
